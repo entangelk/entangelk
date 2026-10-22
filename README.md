@@ -12,7 +12,7 @@
 
 # Hi, I'm entangelk
 
-> **Product Planning × AI-Augmented Engineering**<br />
+> **AI Product Builder × AI-Augmented Engineering**<br />
 > My background is in operations, business planning, and data analysis. I turn work problems into product flows, build with AI, and use implementation and experiment evidence to decide what to change or stop.
 
 ## Intro videos
