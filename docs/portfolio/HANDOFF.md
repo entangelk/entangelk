@@ -15,8 +15,8 @@
 
 ## 주기적 갱신
 
-- **경력기술서 기준 월:** 매달 타임라인 `NOW`를 올리고 재직 기간·총 경력을 고친 뒤 PDF를 다시 뽑아 세 곳에 둔다. 다음은 2026-11(재직 1년 10개월, 총 3년 9개월).
-- **Writer:** 계속 움직이는 저장소다. dogfood 개선이 쌓이거나 큰 마일스톤이 생기면 Writer README "직접 써 보며 고친 것" → Writer PDF의 dogfood 쪽 → 포트폴리오 본문 순으로 갱신한다. PDF 수치는 2026-10-02 실측이다.
+- **경력기술서 기준 월:** 매달 타임라인 `NOW`를 올리고 재직 기간·총 경력을 고친 뒤 PDF를 다시 뽑아 세 곳에 둔다. 2026-12 반영 완료(재직 1년 11개월, 총 3년 10개월). 다음은 2027-01(재직 2년, 총 3년 11개월).
+- **Writer:** 계속 움직이는 저장소다. dogfood 개선이 쌓이거나 큰 마일스톤이 생기면 Writer README "직접 써 보며 고친 것" → Writer PDF의 dogfood 쪽 → 포트폴리오 본문 순으로 갱신한다. PDF 수치는 2026-12-21 실측이다(19쪽, dogfood 15건·실연재 30화 시험 포함).
 - **월간보고 건수:** 약 76건은 2025-03부터 19개월 × 4개 서비스로 계산했다. 처음부터 4개 서비스가 아니었다면 고친다.
 
 ## 공개 범위
@@ -45,8 +45,8 @@
 
 | 산출물 | 편집 원본 | 상태 |
 | --- | --- | --- |
-| AI Writer 포트폴리오 | [AI_Writer_포트폴리오.html](https://github.com/entangelk/job_activate/blob/main/AI_Writer_포트폴리오.html) | 17쪽. 표지 → 링크 안내(개인 홈페이지 대표·QR) → 요약 → 시장·문제(가설) → 작가 흐름 → dogfood 이력·사례 → 기술·검증(보조 근거) → 결과·한계 |
-| 경력기술서 | [경력기술서.html](https://github.com/entangelk/job_activate/blob/main/경력기술서.html) | 18쪽. 요약은 실제 적용 성과 중심, 위 표의 사실과 일치. 기준 월 2026-10 |
+| AI Writer 포트폴리오 | [AI_Writer_포트폴리오.html](https://github.com/entangelk/job_activate/blob/main/AI_Writer_포트폴리오.html) | 19쪽. 표지 → 링크 안내(개인 홈페이지 대표·QR) → 요약 → 시장·문제(가설) → 작가 흐름 → dogfood 이력·사례 → 기술·검증(보조 근거) → 결과·한계 |
+| 경력기술서 | [경력기술서.html](https://github.com/entangelk/job_activate/blob/main/경력기술서.html) | 18쪽. 요약은 실제 적용 성과 중심, 위 표의 사실과 일치. 기준 월 2026-12 (2026-12-21 재발행) |
 
 수정은 원본 HTML에서 하고 Chrome으로 PDF를 다시 뽑는다(Tabloid 가로 17×11인치, 인쇄 지침은 [경력기술서 HANDOFF](https://github.com/entangelk/job_activate/blob/main/HANDOFF.md)). 같은 파일을 세 곳에 둔다: job_activate, 이 폴더(`docs/portfolio`), 개인 홈페이지 `portpolio_main/frontend/static/file`.
 
