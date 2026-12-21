@@ -90,19 +90,19 @@ Managing external access used to require non-technical staff to change IP and ga
 
 **Dogfooding and iteration:** I use it for my own writing, dogfooding the product and improving the analysis display and review workflow from issues encountered during use.
 
-### Long-Form AI Video Production System · Company project, model quality under evaluation
+### Ddalgak On-Premise · Long-Form AI Video Production System · Company product, in progress
 
-[Case](https://entangelk.github.io/entangelk/experience.html#video) · Private source
+[Case](https://entangelk.github.io/entangelk/experience.html#video) · [Product page (Korean)](https://www.ddalgak.co.kr/solution) · Private source
 
-**Audience and problem:** Let video requesters describe intent without managing complex generation recipes.
+**Audience and problem:** An AI video production solution installed on the customer's own GPU server, so companies and public institutions can make videos without sending material to outside services. The goal is to let requesters describe intent without managing complex generation recipes. Target uses are internal training, public-service guides, product/technology introductions, internal manuals and corporate promotion.
 
-**Experience and choice:** Video intent → scenario confirmation → required reference-image review → planning → segment generation and master review. Workflows stay internal; users work with content and intent. Free graph assembly, SNS publishing and performance-based learning are separate from the current experience.
+**Experience and choice:** Korean-language brief → scenario confirmation → required reference-image review → planning → segment generation and master review. Workflows stay internal; users work with content and intent. Explanatory uses without a script go through an AI narration-script step. Free graph assembly, SNS publishing and performance-based learning are separate from the current experience.
 
-**Ownership:** My project contribution is 85%. I own service planning, architecture, the full backend and management of two working developers. Frontend development is handled separately. Reference functionality was added using custom nodes.
+**Ownership:** My project contribution is 85%. I own service planning, architecture, the full backend and management of two working developers. The frontend and the authentication/central CMS servers are handled separately.
 
-**Purpose and status:** In development within a CEO-led task force, focused on B2B advertising. I perform most testing; the system is at the development stage before operational adoption.
+**Implementation scope:** An approved brief becomes a character/location table and a shot/segment plan, then passes validation gates before running as jobs across five models — video, image, LLM, voice and music. Segment revision and re-assembly, narration/BGM regeneration, brand-document auto-fill and video deletion/retention cleanup are supported. The render model was settled after comparison trials.
 
-**Result and next decision:** Generation and master assembly run locally. Reference features implement support for long-form continuity and voice consistency to a degree. Current evaluation focuses on differences in output quality across models.
+**Result and next decision:** On a test GPU server, the brief-to-master path, including segment revision, runs end to end. For the CMS read API I set a target (p95 ≤ 500 ms at 10× data) and, with read indexes and incremental recomputation, cut list/dashboard p95 on real GPU-server data from about 4.7 s to 0.16 s or less, with response bodies unchanged. Installer authentication relay and integrated packaging are in progress; model-specific output quality and real-world adoption come next.
 
 
 <details>
@@ -113,10 +113,23 @@ Managing external access used to require non-technical staff to change IP and ga
 * **One Execution Boundary, Immutable Snapshots:** Our backend is the only execution boundary — a local ComfyUI host and a hosted runtime sit behind the same adapter contract, with identical queue/history handling and receipt-based resume and artifact recovery. Run-time workflow and parameters freeze into an immutable snapshot (recipes change only as a new revision), so reproduction is snapshot-based. Nothing leaving the boundary carries a raw graph, provider payload, storage key, or credential.
 * **The 15-Second Wall — Continuity, Not Editing:** The generation model produces ~15 seconds at a time, so a 15 / 30 / 60 / 180-second request is analyzed once per video and planned into exactly 1 / 2 / 4 / 12 segments. The decision that mattered was refusing to merge two things into one feature: **reference-to-video** (identity, style, motion) is a subject anchor and **frame chaining** (last frame → next first frame) is a time-boundary anchor, verified separately. A manager step that sees the whole video decides per segment which references to use or omit, and a segment left with no reference is explicitly stopped rather than quietly generated from text.
 * **One Prompt IR, a Gate That Only Judges:** Text-, image-, and reference-driven generation were unified behind a single structured prompt IR and renderer — verbatim dialogue with lip-sync and subtitle policy, ambient soundscape kept separate from non-diegetic music, length ceilings, and constraint phrasing now apply identically across all three modes. Multimodal image analysis records what the user *declared* apart from what the *pixels show*. Specialist steps have fixed input/output/write scopes rather than free-form agent chat, and the pre-generation gate returns only `PASS` / `REPAIR` / `BLOCKED` with a target step and reasons — it never edits the prompt; a repair re-runs just the failed step under a call ceiling.
+* **A character/location table keeps identity stable:** Each request gets a table of characters, locations and objects, and the brief, renders, key images and revision plans all read the same table values, so people and roles do not drift across segments or revisions. A photo is generated first for each listed character and used as a reference.
 * **Distinguish experiments from current implementation:** Earlier music-video, ad and drama trials recorded issues with musical boundaries, visual information, on-screen Hangul and voice quality. Reference features now support long-form continuity and voice consistency to a degree; current evaluation concerns model-specific output quality. The existing snapshot includes 10 decision briefs, 26 dated verification records, roughly 490 backend tests and a canonical contract.
 * **A change driven by review feedback:** Revising part of a finished video creates a new revision that preserves the original and re-synthesizes narration only for changed scenes. A reviewer flagged unwanted speech in a revised clip. I traced it to the narration (TTS) mixed into the context video prompting the generation model to speak, and changed the context to carry only picture and background audio. The rerun's replacement clip had zero detected speech segments. That is an observation from this experiment, not a fix for all speech errors.
 
 </details>
+
+### AI-agent content channels · Personal project, started December 2026
+
+[Blogger](https://partyoyun.blogspot.com/) · [Naver Blog](https://blog.naver.com/entangel) · [YouTube](https://www.youtube.com/@brand_oyun) · [Naver Clip](https://clip.naver.com/@oyun_daily) · Private source
+
+**Problem:** Publishing blog posts and short videos steadily repeats research, writing, images, video and posting every time, and AI-written posts risk citation errors or missing disclosures.
+
+**Choice:** Agents research topics and produce drafts, images and short videos; checks that need no judgment are left to code. Code compares citations against the source pages, inserts affiliate and AI-generated disclosures, and passes only posts that clear pre-publish checks. “Oyun”, a virtual persona made with AI, is shared across the blogs and videos.
+
+**Publishing paths:** Blogger posts are published by email and then tidied with the Blogger API (labels, URLs); YouTube uploads go through the Data API with the synthetic-media flag. Naver Blog and Naver Clip have no upload API, so browser automation schedules them. I set direction and standards, and reasons for sending work back become guide updates.
+
+**Current status:** Four channels have run this way since December 2026. Views and revenue are not yet measured, and some steps, such as search descriptions, are still manual.
 
 ## Technical foundations
 

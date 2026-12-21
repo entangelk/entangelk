@@ -129,15 +129,21 @@ Draft → check the source behind a memory suggestion → approve or reject → 
 
 [Experience and implementation evidence](https://entangelk.github.io/entangelk/case-studies.html#writer)
 
-### [Long-Form AI Video Production System](https://entangelk.github.io/entangelk/experience.html#video) · Company project, quality under evaluation
+### [Ddalgak On-Premise · Long-Form AI Video Production System](https://entangelk.github.io/entangelk/experience.html#video) · Company product, in progress
 
-Designed an experience where requesters work with **video intent and scenarios instead of generation workflows**. Reference-image review feeds the generation plan; execution recipes stay internal.
+The backend of an enterprise AI video production solution ([product page](https://www.ddalgak.co.kr/solution), Korean) installed on the customer's own GPU server, so source material never leaves it. A Korean-language brief becomes a scenario, scene images, video, narration and background music. I designed an experience where requesters work with **video intent and scenarios instead of generation workflows**.
 
-In development within a CEO-led task force, focused on B2B advertising. I perform most testing; operational adoption is a later stage.
+An approved brief becomes a character/location table and a shot/segment plan, then passes validation gates before running as jobs across **five models** — video, image, LLM, voice and music. Segment revision, re-assembly and narration/BGM regeneration are supported. The render model was settled after comparison trials.
 
 My project contribution is 85%. I own service planning, architecture, the full backend and management of two working developers; frontend development is handled separately.
 
-Generation and master assembly run locally. Custom-node reference features support long-form continuity and voice consistency to a degree; differences in output quality across models remain the focus of evaluation. Source is private.
+On a test GPU server, the brief-to-master path, including segment revision, runs end to end. I cut CMS read-API p95 from about 4.7 s to 0.16 s or less on real GPU-server data, with response bodies unchanged. Installer authentication relay and integrated packaging are in progress; model-specific quality review and real-world adoption come next. Source is private.
+
+### AI-agent content channels · Personal project, started December 2026
+
+I designed an agent harness for blog and short-form content and use it to run four channels for “Oyun”, a virtual persona made with AI. Agents research topics and produce drafts, images and short videos; **code checks citations against sources, inserts affiliate and AI-generated disclosures and runs pre-publish checks**. Publishing and scheduling go through the Blogger and YouTube APIs and browser automation for Naver; I set direction and standards.
+
+[Blogger](https://partyoyun.blogspot.com/) · [Naver Blog](https://blog.naver.com/entangel) · [YouTube](https://www.youtube.com/@brand_oyun) · [Naver Clip](https://clip.naver.com/@oyun_daily). Views and revenue are not yet measured; the automation repository is private.
 
 ## Technical foundations and research
 
