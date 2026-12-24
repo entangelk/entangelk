@@ -119,9 +119,9 @@ Managing external access used to require non-technical staff to change IP and ga
 
 </details>
 
-### AI-agent content channels · Personal project, started December 2026
+### AI content automation · Personal project, started December 2026
 
-[Blogger](https://partyoyun.blogspot.com/) · [Naver Blog](https://blog.naver.com/entangel) · [YouTube](https://www.youtube.com/@brand_oyun) · [Naver Clip](https://clip.naver.com/@oyun_daily) · Private source
+[Structure, all channels and limits (Korean)](https://entangelk.uk/projects/content-agent) · Private source
 
 **Problem:** Publishing blog posts and short videos steadily repeats research, writing, images, video and posting every time, and AI-written posts risk citation errors or missing disclosures.
 
@@ -129,7 +129,7 @@ Managing external access used to require non-technical staff to change IP and ga
 
 **Publishing paths:** Blogger posts are published by email and then tidied with the Blogger API (labels, URLs); YouTube uploads go through the Data API with the synthetic-media flag. Naver Blog and Naver Clip have no upload API, so browser automation schedules them. I set direction and standards, and reasons for sending work back become guide updates.
 
-**Current status:** Four channels have run this way since December 2026. Views and revenue are not yet measured, and some steps, such as search descriptions, are still manual.
+**Current status:** Four lanes (blogs, video, social and a web novel) have run this way since December 2026. The overseas channels and the web novel have only just started. Views and revenue are not yet measured, and some platform settings and identity checks are still manual.
 
 ## Technical foundations
 

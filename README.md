@@ -139,11 +139,11 @@ My project contribution is 85%. I own service planning, architecture, the full b
 
 On a test GPU server, the brief-to-master path, including segment revision, runs end to end. I cut CMS read-API p95 from about 4.7 s to 0.16 s or less on real GPU-server data, with response bodies unchanged. Installer authentication relay and integrated packaging are in progress; model-specific quality review and real-world adoption come next. Source is private.
 
-### AI-agent content channels · Personal project, started December 2026
+### AI content automation · Personal project, started December 2026
 
-I designed an agent harness for blog and short-form content and use it to run four channels for “Oyun”, a virtual persona made with AI. Agents research topics and produce drafts, images and short videos; **code checks citations against sources, inserts affiliate and AI-generated disclosures and runs pre-publish checks**. Publishing and scheduling go through the Blogger and YouTube APIs and browser automation for Naver; I set direction and standards.
+I run **blogs, video, social accounts and a web novel** on one agent harness. Agents research, write, make images and video and schedule posts; **code checks citations against sources and runs pre-publish checks**. I set direction and standards, and the reasons for sending work back become guide updates.
 
-[Blogger](https://partyoyun.blogspot.com/) · [Naver Blog](https://blog.naver.com/entangel) · [YouTube](https://www.youtube.com/@brand_oyun) · [Naver Clip](https://clip.naver.com/@oyun_daily). Views and revenue are not yet measured; the automation repository is private.
+[Structure, all channels and limits (Korean)](https://entangelk.uk/projects/content-agent). The overseas channels and the web novel have only just started, and views and revenue are not yet measured. The automation repository is private.
 
 ## Technical foundations and research
 
